@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExtroTech</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <img src="extrotech-logo.png" alt="ExtroTech Logo" class="logo-img">
+      <div class="logo-text">
+        <h1>ExtroTech</h1><br>
+        <p>Where ideas become intelligence.</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" id="homeBtn" class="active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#" id="aboutBtn"><i class="fas fa-user"></i> About</a></li>
+        <li><a href="#" id="servicesBtn"><i class="fas fa-cogs"></i> Services</a></li>
+        <li><a href="#" id="contactBtn"><i class="fas fa-envelope"></i> Contact</a></li>
+        <li><a href="#" id="adminBtn"><i class="fas fa-user-shield"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <div class="page-section" id="homeSection">
+    <div class="hero">
+      <h1>Build the Future with <span>ExtroTech</span></h1>
+      <p>We craft modern websites, AI tools, and digital experiences that turn ideas into intelligence.</p>
+      <button id="heroContactBtn"><i class="fas fa-rocket"></i> Get Started</button>
+    </div>
+    <div class="features">
+      <div class="feature-box">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Web Development</h3>
+        <p>Clean, fast, responsive websites built for your brand.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-brain"></i>
+        <h3>AI Solutions</h3>
+        <p>Smart automation and AI integrations that save time.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Secure & Reliable</h3>
+        <p>We build with security and performance in mind.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div class="page-section" id="aboutSection" style="display: none;">
+    <div class="content-container">
+      <h2><i class="fas fa-user"></i> About ExtroTech</h2>
+      <p class="page-subtitle">We’re a team of developers, designers, and AI engineers passionate about building the future.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Our Mission</h3>
+          <p>To empower businesses with cutting-edge technology that’s simple, scalable, and secure.</p>
+          <h3>Why Choose Us</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> 5+ years of industry experience</li>
+            <li><i class="fas fa-check-circle"></i> 100+ projects delivered</li>
+            <li><i class="fas fa-check-circle"></i> 24/7 support and maintenance</li>
+          </ul>
+        </div>
+        <div class="about-image">
+          <i class="fas fa-rocket"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="page-section" id="servicesSection" style="display: none;">
+    <div class="content-container">
+      <h2><i class="fas fa-cogs"></i> Our Services</h2>
+      <p class="page-subtitle">End-to-end digital solutions tailored to your goals.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-code"></i>
+          <h3>Custom Web Apps</h3>
+          <p>Full-stack web applications built with modern frameworks.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-robot"></i>
+          <h3>AI Integration</h3>
+          <p>Chatbots and automation that integrate into your workflows.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form Section -->
+  <div class="form-container" id="contactSection" style="display: none;">
+    <h2><i class="fas fa-paper-plane"></i> Get in Touch</h2>
+    <p class="form-subtitle">Send us a message and we’ll get back to you</p>
+    <form id="contactForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Tapiwa Chitete" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="email" name="email" placeholder="tapiwa@example.com" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-heading"></i> Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-comment"></i> Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+      </div>
+      <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+      <p id="formMsg"></p>
+    </form>
+  </div>
+
+  <!-- Admin Login Section -->
+  <div class="form-container" id="adminLoginSection" style="display: none;">
+    <h2><i class="fas fa-lock"></i> Admin Login</h2>
+    <p class="form-subtitle">Authorized access only</p>
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="adminUsername" name="username" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-key"></i> Password</label>
+        <input type="password" id="adminPassword" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <p id="adminLoginMsg"></p>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="content-container" id="adminDashboard" style="display: none;">
+    <h2><i class="fas fa-inbox"></i> Contact Messages</h2>
+    <p class="page-subtitle">Messages submitted via the contact form</p>
+    <div id="messagesTable"><p>Loading...</p></div>
+    <button id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h2><i class="fas fa-rocket"></i> ExtroTech</h2>
+        <p>Creating modern websites with clean design and smooth user experience.</p>
+      </div>
+      <div class="footer-box">
+        <h3><i class="fas fa-link"></i> Quick Links</h3>
+        <a href="#" class="footer-link" data-target="home"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="footer-link" data-target="about"><i class="fas fa-user"></i> About</a>
+        <a href="#" class="footer-link" data-target="services"><i class="fas fa-cogs"></i> Services</a>
+        <a href="#" class="footer-link" data-target="contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+      <div class="footer-box">
+        <h3><i class="fas fa-address-book"></i> Contact</h3>
+        <p><i class="fas fa-envelope"></i><a href="mailto:extro_tech_official@gmail.com">extro_tech_official@gmail.com</a></p>
+        <p><i class="fas fa-phone"></i> <a href="tel:+263780556732">+263 78 055 6732</a></p>
+        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/263780556732" target="_blank">Chat on WhatsApp</a></p>
+        <p><i class="fas fa-map-marker-alt"></i> Harare, Zimbabwe</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ExtroTech. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank" aria-label="Twitter/X"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

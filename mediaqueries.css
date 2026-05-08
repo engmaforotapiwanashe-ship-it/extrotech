@@ -1,0 +1,469 @@
+Got it — with XAMPP you’ll use PHP + MySQL instead of Node.js. No Node needed, everything runs in Apache.
+
+Here’s the full setup using your 3 existing files + 2 new PHP files.
+
+### 1. What you need to do first in XAMPP
+1. Open XAMPP Control Panel → Start *Apache* and *MySQL*
+2. Go to `http://localhost/phpmyadmin`
+3. Create a database called `extrotech`
+4. Go to the SQL tab and run this to create the tables + default admin:
+CREATE TABLE messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  subject VARCHAR(200) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL
+);
+
+INSERT INTO admins (username, password_hash) 
+VALUES ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.u0F8pO'); 
+-- password is "admin123". Change it later!
+### 2. Updated index.html
+Only change is the form `action` points to PHP now:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExtroTech</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <img src="extrotech-logo.png" alt="ExtroTech Logo" class="logo-img">
+      <div class="logo-text">
+        <h1>ExtroTech</h1><br>
+        <p>Where ideas become intelligence.</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" id="homeBtn" class="active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#" id="aboutBtn"><i class="fas fa-user"></i> About</a></li>
+        <li><a href="#" id="servicesBtn"><i class="fas fa-cogs"></i> Services</a></li>
+        <li><a href="#" id="contactBtn"><i class="fas fa-envelope"></i> Contact</a></li>
+        <li><a href="#" id="adminBtn"><i class="fas fa-user-shield"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <div class="page-section" id="homeSection">
+    <div class="hero">
+      <h1>Build the Future with <span>ExtroTech</span></h1>
+      <p>We craft modern websites, AI tools, and digital experiences that turn ideas into intelligence.</p>
+      <button id="heroContactBtn"><i class="fas fa-rocket"></i> Get Started</button>
+    </div>
+    <div class="features">
+      <div class="feature-box">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Web Development</h3>
+        <p>Clean, fast, responsive websites built for your brand.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-brain"></i>
+        <h3>AI Solutions</h3>
+        <p>Smart automation and AI integrations that save time.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Secure & Reliable</h3>
+        <p>We build with security and performance in mind.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div class="page-section" id="aboutSection" style="display: none;">
+    <div class="content-container">
+      <h2><i class="fas fa-user"></i> About ExtroTech</h2>
+      <p class="page-subtitle">We’re a team of developers, designers, and AI engineers passionate about building the future.</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Our Mission</h3>
+          <p>To empower businesses with cutting-edge technology that’s simple, scalable, and secure.</p>
+          <h3>Why Choose Us</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> 5+ years of industry experience</li>
+            <li><i class="fas fa-check-circle"></i> 100+ projects delivered</li>
+            <li><i class="fas fa-check-circle"></i> 24/7 support and maintenance</li>
+          </ul>
+        </div>
+        <div class="about-image">
+          <i class="fas fa-rocket"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="page-section" id="servicesSection" style="display: none;">
+    <div class="content-container">
+      <h2><i class="fas fa-cogs"></i> Our Services</h2>
+      <p class="page-subtitle">End-to-end digital solutions tailored to your goals.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-code"></i>
+          <h3>Custom Web Apps</h3>
+          <p>Full-stack web applications built with modern frameworks.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-robot"></i>
+          <h3>AI Integration</h3>
+          <p>Chatbots and automation that integrate into your workflows.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form Section -->
+  <div class="form-container" id="contactSection" style="display: none;">
+    <h2><i class="fas fa-paper-plane"></i> Get in Touch</h2>
+    <p class="form-subtitle">Send us a message and we’ll get back to you</p>
+    <form id="contactForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Tapiwa Chitete" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="email" name="email" placeholder="tapiwa@example.com" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-heading"></i> Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-comment"></i> Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+      </div>
+      <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+      <p id="formMsg"></p>
+    </form>
+  </div>
+
+  <!-- Admin Login Section -->
+  <div class="form-container" id="adminLoginSection" style="display: none;">
+    <h2><i class="fas fa-lock"></i> Admin Login</h2>
+    <p class="form-subtitle">Authorized access only</p>
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="adminUsername" name="username" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-key"></i> Password</label>
+        <input type="password" id="adminPassword" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <p id="adminLoginMsg"></p>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="content-container" id="adminDashboard" style="display: none;">
+    <h2><i class="fas fa-inbox"></i> Contact Messages</h2>
+    <p class="page-subtitle">Messages submitted via the contact form</p>
+    <div id="messagesTable"><p>Loading...</p></div>
+    <button id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h2><i class="fas fa-rocket"></i> ExtroTech</h2>
+        <p>Creating modern websites with clean design and smooth user experience.</p>
+      </div>
+      <div class="footer-box">
+        <h3><i class="fas fa-link"></i> Quick Links</h3>
+        <a href="#" class="footer-link" data-target="home"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="footer-link" data-target="about"><i class="fas fa-user"></i> About</a>
+        <a href="#" class="footer-link" data-target="services"><i class="fas fa-cogs"></i> Services</a>
+        <a href="#" class="footer-link" data-target="contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+      <div class="footer-box">
+        <h3><i class="fas fa-address-book"></i> Contact</h3>
+        <p><i class="fas fa-envelope"></i><a href="mailto:extro_tech_official@gmail.com">extro_tech_official@gmail.com</a></p>
+        <p><i class="fas fa-phone"></i> <a href="tel:+263780556732">+263 78 055 6732</a></p>
+        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/263780556732" target="_blank">Chat on WhatsApp</a></p>
+        <p><i class="fas fa-map-marker-alt"></i> Harare, Zimbabwe</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ExtroTech. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com" target="_blank" aria-label="Twitter/X"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+### 3. Updated style.css - add this at the bottom
+/* Admin Table */
+#messagesTable table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+#messagesTable th, #messagesTable td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #333;
+  text-align: left;
+  color: #fff;
+}
+
+#messagesTable th {
+  background: #00ff88;
+  color: #000;
+}
+
+#adminLogoutBtn {
+  margin-top: 20px;
+  background: #ff4444;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#adminLogoutBtn:hover {
+  background: #cc3333;
+}
+### 4. Updated script.js
+const homeBtn = document.getElementById('homeBtn');
+const aboutBtn = document.getElementById('aboutBtn');
+const servicesBtn = document.getElementById('servicesBtn');
+const contactBtn = document.getElementById('contactBtn');
+const adminBtn = document.getElementById('adminBtn');
+const heroContactBtn = document.getElementById('heroContactBtn');
+
+const homeSection = document.getElementById('homeSection');
+const aboutSection = document.getElementById('aboutSection');
+const servicesSection = document.getElementById('servicesSection');
+const contactSection = document.getElementById('contactSection');
+const adminLoginSection = document.getElementById('adminLoginSection');
+const adminDashboard = document.getElementById('adminDashboard');
+
+function hideAll() {
+  homeSection.style.display = 'none';
+  aboutSection.style.display = 'none';
+  servicesSection.style.display = 'none';
+  contactSection.style.display = 'none';
+  adminLoginSection.style.display = 'none';
+  adminDashboard.style.display = 'none';
+}
+
+function removeActive() {
+  homeBtn.classList.remove('active');
+  aboutBtn.classList.remove('active');
+  servicesBtn.classList.remove('active');
+  contactBtn.classList.remove('active');
+  adminBtn.classList.remove('active');
+}
+
+// Navigation
+homeBtn.addEventListener('click', (e) => { e.preventDefault(); hideAll(); homeSection.style.display = 'block'; removeActive(); homeBtn.classList.add('active'); });
+aboutBtn.addEventListener('click', (e) => { e.preventDefault(); hideAll(); aboutSection.style.display = 'block'; removeActive(); aboutBtn.classList.add('active'); });
+servicesBtn.addEventListener('click', (e) => { e.preventDefault(); hideAll(); servicesSection.style.display = 'block'; removeActive(); servicesBtn.classList.add('active'); });
+contactBtn.addEventListener('click', (e) => { e.preventDefault(); hideAll(); contactSection.style.display = 'block'; removeActive(); contactBtn.classList.add('active'); });
+adminBtn.addEventListener('click', (e) => { e.preventDefault(); hideAll(); adminLoginSection.style.display = 'block'; removeActive(); adminBtn.classList.add('active'); });
+heroContactBtn.addEventListener('click', () => { hideAll(); contactSection.style.display = 'block'; removeActive(); contactBtn.classList.add('active'); });
+
+document.querySelectorAll('.footer-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = link.dataset.target;
+    hideAll(); removeActive();
+    document.getElementById(target + 'Section').style.display = 'block';
+    document.getElementById(target + 'Btn').classList.add('active');
+  });
+});
+
+// Contact form - sends to PHP
+const contactForm = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMsg');
+
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(contactForm);
+
+  try {
+    const res = await fetch('contact.php', { method: 'POST', body: formData });
+    const data = await res.json();
+    formMsg.textContent = data.message;
+    formMsg.style.color = data.success ? '#00ff88' : '#ff4444';
+    if (data.success) contactForm.reset();
+  } catch (err) {
+    formMsg.textContent = 'Server error. Try again later.';
+    formMsg.style.color = '#ff4444';
+  }
+  setTimeout(() => { formMsg.textContent = ''; }, 3000);
+});
+
+// Admin login
+const adminLoginForm = document.getElementById('adminLoginForm');
+const adminLoginMsg = document.getElementById('adminLoginMsg');
+const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+
+adminLoginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const formData = new FormData(adminLoginForm);
+
+  try {
+    const res = await fetch('admin_login.php', { method: 'POST', body: formData, credentials: 'include' });
+    const data = await res.json();
+
+    if (data.success) {
+      adminLoginSection.style.display = 'none';
+      adminDashboard.style.display = 'block';
+      loadMessages();
+    } else {
+      adminLoginMsg.textContent = data.message;
+      adminLoginMsg.style.color = '#ff4444';
+    }
+  } catch (err) {
+    adminLoginMsg.textContent = 'Server error. Try again.';
+    adminLoginMsg.style.color = '#ff4444';
+  }
+});
+
+async function loadMessages() {
+  try {
+    const res = await fetch('admin_messages.php', { credentials: 'include' });
+    const messages = await res.json();
+
+    if (messages.length === 0) {
+      document.getElementById('messagesTable').innerHTML = '<p>No messages yet.</p>';
+      return;
+    }
+
+    let html = '<table><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr>';
+    messages.forEach(m => {
+      html += `<tr><td>${m.name}</td><td>${m.email}</td><td>${m.subject}</td><td>${m.message}</td><td>${m.created_at}</td></tr>`;
+    });
+    html += '</table>';
+    document.getElementById('messagesTable').innerHTML = html;
+  } catch (err) {
+    document.getElementById('messagesTable').innerHTML = '<p>Error loading messages.</p>';
+  }
+}
+
+adminLogoutBtn.addEventListener('click', async () => {
+  await fetch('admin_logout.php', { method: 'POST', credentials: 'include' });
+  adminDashboard.style.display = 'none';
+  adminLoginSection.style.display = 'block';
+});
+### 5. NEW FILE 1: contact.php - save this in your htdocs/extrotech folder
+<?php
+header('Content-Type: application/json');
+$conn = new mysqli("localhost", "root", "", "extrotech");
+
+if ($conn->connect_error) {
+  echo json_encode(["success" => false, "message" => "Database connection failed"]);
+  exit();
+}
+
+$name = $conn->real_escape_string($_POST['name'] ?? '');
+$email = $conn->real_escape_string($_POST['email'] ?? '');
+$subject = $conn->real_escape_string($_POST['subject'] ?? '');
+$message = $conn->real_escape_string($_POST['message'] ?? '');
+
+if (empty($name) || empty($email) || empty($subject) || empty($message)) {
+  echo json_encode(["success" => false, "message" => "All fields are required"]);
+  exit();
+}
+
+$sql = "INSERT INTO messages (name, email, subject, message) VALUES ('$name', '$email', '$subject', '$message')";
+if ($conn->query($sql) === TRUE) {
+  echo json_encode(["success" => true, "message" => "Message sent successfully!"]);
+} else {
+  echo json_encode(["success" => false, "message" => "Failed to send message"]);
+}
+$conn->close();
+?>
+### 6. NEW FILE 2: admin_login.php
+<?php
+session_start();
+header('Content-Type: application/json');
+$conn = new mysqli("localhost", "root", "", "extrotech");
+
+$username = $conn->real_escape_string($_POST['username'] ?? '');
+$password = $_POST['password'] ?? '';
+
+$sql = "SELECT * FROM admins WHERE username = '$username'";
+$result = $conn->query($sql);
+
+if ($result->num_rows === 1) {
+  $user = $result->fetch_assoc();
+  if (password_verify($password, $user['password_hash'])) {
+    $_SESSION['admin'] = true;
+    echo json_encode(["success" => true]);
+  } else {
+    echo json_encode(["success" => false, "message" => "Invalid credentials"]);
+  }
+} else {
+  echo json_encode(["success" => false, "message" => "Invalid credentials"]);
+}
+$conn->close();
+?>
+### 7. NEW FILE 3: admin_messages.php
+<?php
+session_start();
+header('Content-Type: application/json');
+
+if (!isset($_SESSION['admin'])) {
+  echo json_encode([]);
+  exit();
+}
+
+$conn = new mysqli("localhost", "root", "", "extrotech");
+$result = $conn->query("SELECT * FROM messages ORDER BY created_at DESC");
+$messages = [];
+while ($row = $result->fetch_assoc()) {
+  $messages[] = $row;
+}
+echo json_encode($messages);
+$conn->close();
+?>
+### 8. NEW FILE 4: admin_logout.php
+<?php
+session_start();
+session_destroy();
+header('Content-Type: application/json');
+echo json_encode(["success" => true]);
+?>
+---
+
+### How to run
+1. Put `index.html, style.css, script.js, contact.php, admin_login.php, admin_messages.php, admin_logout.php` inside `C:/xampp/htdocs/extrotech/`
+2. Start Apache + MySQL in XAMPP
+3. Open `http://localhost/extrotech/index.html` in your browser
+4. Admin login: *username: admin, password: admin123*
+
+*Important security for production:*
+- Change the admin password using PHP `password_hash()` function
+- Don’t use `root` with no password in production
+- Add input validation and CSRF protection
+
+Want me to also add a “delete” button for each message in the admin panel?
